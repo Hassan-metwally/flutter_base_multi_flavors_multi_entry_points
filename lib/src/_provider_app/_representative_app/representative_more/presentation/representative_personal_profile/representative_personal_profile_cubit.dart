@@ -4,7 +4,7 @@ import 'package:injectable/injectable.dart';
 
 import '../../../../../../core/core.dart';
 import '../../../../../common/domain/entity/users/representative_entity.dart';
-import '../../domain/use_cases/representative_get_profile_use_case.dart';
+import '../../domain/usecases/representative_get_profile_use_case.dart';
 
 part 'representative_personal_profile_state.dart';
 

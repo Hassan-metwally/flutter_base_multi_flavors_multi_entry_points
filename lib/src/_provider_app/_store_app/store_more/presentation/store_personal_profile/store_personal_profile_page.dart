@@ -15,7 +15,7 @@ import '../../../../../authentication/presentation/update_phone/update_phone_pag
 import '../../../../../common/domain/entity/users/store_entity.dart';
 import '../../../store_main_page/models/store_main_page_tabs_enum.dart';
 import '../../../store_main_page/observer/store_main_page_observer.dart';
-import '../../domain/use_cases/store_update_profile_use_case.dart';
+import '../../domain/usecases/store_update_profile_use_case.dart';
 import 'store_personal_profile_cubit.dart';
 
 class StorePersonalProfilePage extends StatelessWidget {

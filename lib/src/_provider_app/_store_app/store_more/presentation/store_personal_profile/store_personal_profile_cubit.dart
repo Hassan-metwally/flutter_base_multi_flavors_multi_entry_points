@@ -4,8 +4,8 @@ import 'package:injectable/injectable.dart';
 
 import '../../../../../../core/core.dart';
 import '../../../../../common/domain/entity/users/store_entity.dart';
-import '../../domain/use_cases/store_get_profile_use_case.dart';
-import '../../domain/use_cases/store_update_profile_use_case.dart';
+import '../../domain/usecases/store_get_profile_use_case.dart';
+import '../../domain/usecases/store_update_profile_use_case.dart';
 
 part 'store_personal_profile_state.dart';
 

@@ -2,7 +2,7 @@ import 'package:bloc/bloc.dart';
 
 import '../../../../core/core.dart';
 import '../../../../core/di/di.dart';
-import '../../domain/use_case/_client_register_use_case.dart';
+import '../../domain/usecases/_client_register_use_case.dart';
 
 typedef UserRegisterState = Async<void>;
 

@@ -15,7 +15,7 @@ import '../../../../authentication/presentation/update_phone/update_phone_page.d
 import '../../../../common/domain/entity/users/client_entity.dart';
 import '../../../client_main_page/models/client_main_page_tabs_enum.dart';
 import '../../../client_main_page/observer/client_main_page_observer.dart';
-import '../../domain/use_cases/client_update_profile_use_case.dart';
+import '../../domain/usecases/client_update_profile_use_case.dart';
 import 'client_personal_profile_cubit.dart';
 
 class ClientPersonalProfilePage extends StatelessWidget {

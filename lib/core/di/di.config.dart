@@ -51,35 +51,41 @@ import '../../src/_client_app/cart/presentation/update_cart_delivery_fees/update
     as _i308;
 import '../../src/_client_app/cart/presentation/upsert_cart_item/upsert_cart_item_cubit.dart'
     as _i293;
-import '../../src/_client_app/client_more/data/repository/client_more_repository_imp.dart'
+import '../../src/_client_app/client_more/data/datasources/client_more_datasource.dart'
+    as _iClientMoreDs;
+import '../../src/_client_app/client_more/data/repositories/client_more_repository_imp.dart'
     as _i754;
-import '../../src/_client_app/client_more/domain/repository/client_more_repository.dart'
+import '../../src/_client_app/client_more/domain/repositories/client_more_repository.dart'
     as _i297;
-import '../../src/_client_app/client_more/domain/use_cases/client_get_profile_use_case.dart'
+import '../../src/_client_app/client_more/domain/usecases/client_get_profile_use_case.dart'
     as _i649;
-import '../../src/_client_app/client_more/domain/use_cases/client_update_profile_use_case.dart'
+import '../../src/_client_app/client_more/domain/usecases/client_update_profile_use_case.dart'
     as _i411;
 import '../../src/_client_app/client_more/presentation/client_more_page/client_more_cubit.dart'
     as _i307;
 import '../../src/_client_app/client_more/presentation/client_personal_profile/client_personal_profile_cubit.dart'
     as _i291;
+import '../../src/_provider_app/_representative_app/representative_more/data/datasources/representative_more_datasource.dart'
+    as _iRepMoreDs;
 import '../../src/_provider_app/_representative_app/representative_more/data/repository/representative_more_repository_imp.dart'
     as _i645;
-import '../../src/_provider_app/_representative_app/representative_more/domain/repository/representative_more_repository.dart'
+import '../../src/_provider_app/_representative_app/representative_more/domain/repositories/representative_more_repository.dart'
     as _i884;
-import '../../src/_provider_app/_representative_app/representative_more/domain/use_cases/representative_get_profile_use_case.dart'
+import '../../src/_provider_app/_representative_app/representative_more/domain/usecases/representative_get_profile_use_case.dart'
     as _i423;
 import '../../src/_provider_app/_representative_app/representative_more/presentation/representative_more_page/representative_more_cubit.dart'
     as _i1041;
 import '../../src/_provider_app/_representative_app/representative_more/presentation/representative_personal_profile/representative_personal_profile_cubit.dart'
     as _i89;
-import '../../src/_provider_app/_store_app/store_more/data/repository/store_more_repository_imp.dart'
+import '../../src/_provider_app/_store_app/store_more/data/datasources/store_more_datasource.dart'
+    as _iStoreMoreDs;
+import '../../src/_provider_app/_store_app/store_more/data/repositories/store_more_repository_imp.dart'
     as _i53;
-import '../../src/_provider_app/_store_app/store_more/domain/repository/store_more_repository.dart'
+import '../../src/_provider_app/_store_app/store_more/domain/repositories/store_more_repository.dart'
     as _i38;
-import '../../src/_provider_app/_store_app/store_more/domain/use_cases/store_get_profile_use_case.dart'
+import '../../src/_provider_app/_store_app/store_more/domain/usecases/store_get_profile_use_case.dart'
     as _i477;
-import '../../src/_provider_app/_store_app/store_more/domain/use_cases/store_update_profile_use_case.dart'
+import '../../src/_provider_app/_store_app/store_more/domain/usecases/store_update_profile_use_case.dart'
     as _i489;
 import '../../src/_provider_app/_store_app/store_more/presentation/store_more_page/store_more_cubit.dart'
     as _i519;
@@ -90,23 +96,25 @@ import '../../src/ads/data/repositories/ads_repository_impl.dart' as _i331;
 import '../../src/ads/domain/repositories/ads_repository.dart' as _i740;
 import '../../src/ads/domain/usecases/get_all_ads_usecase.dart' as _i161;
 import '../../src/ads/presentation/ads/ads_cubit.dart' as _i779;
-import '../../src/authentication/data/repository/authentication_repository_imp.dart'
+import '../../src/authentication/data/datasources/authentication_datasource.dart'
+    as _iAuthDs;
+import '../../src/authentication/data/repositories/authentication_repository_imp.dart'
     as _i469;
-import '../../src/authentication/domain/repository/authentication_repository.dart'
+import '../../src/authentication/domain/repositories/authentication_repository.dart'
     as _i300;
-import '../../src/authentication/domain/use_case/_client_register_use_case.dart'
+import '../../src/authentication/domain/usecases/_client_register_use_case.dart'
     as _i468;
-import '../../src/authentication/domain/use_case/_store_register_use_case.dart'
+import '../../src/authentication/domain/usecases/_store_register_use_case.dart'
     as _i358;
-import '../../src/authentication/domain/use_case/can_update_phone_use_case.dart'
+import '../../src/authentication/domain/usecases/can_update_phone_use_case.dart'
     as _i439;
-import '../../src/authentication/domain/use_case/delete_account_use_case.dart'
+import '../../src/authentication/domain/usecases/delete_account_use_case.dart'
     as _i447;
-import '../../src/authentication/domain/use_case/login_use_case.dart' as _i493;
-import '../../src/authentication/domain/use_case/logout_use_case.dart' as _i287;
-import '../../src/authentication/domain/use_case/resend_otp_use_case.dart'
+import '../../src/authentication/domain/usecases/login_use_case.dart' as _i493;
+import '../../src/authentication/domain/usecases/logout_use_case.dart' as _i287;
+import '../../src/authentication/domain/usecases/resend_otp_use_case.dart'
     as _i400;
-import '../../src/authentication/domain/use_case/verify_otp_use_case.dart'
+import '../../src/authentication/domain/usecases/verify_otp_use_case.dart'
     as _i902;
 import '../../src/chat/data/data_source/chat_data_source.dart' as _i559;
 import '../../src/chat/data/repository/chat_repository_imp.dart' as _i394;
@@ -167,19 +175,19 @@ import '../../src/google_maps/domain/use_cases/location/get_current_location_use
     as _i194;
 import '../../src/google_maps/domain/use_cases/location/update_user_location_use_case.dart'
     as _i904;
-import '../../src/notifications/data/data_sources/notification_data_source.dart'
+import '../../src/notifications/data/datasources/notification_data_source.dart'
     as _i529;
-import '../../src/notifications/data/repository/notification_repository_imp.dart'
+import '../../src/notifications/data/repositories/notification_repository_imp.dart'
     as _i1047;
-import '../../src/notifications/domain/repository/notification_repository.dart'
+import '../../src/notifications/domain/repositories/notification_repository.dart'
     as _i209;
-import '../../src/notifications/domain/use_cases/get_notifications_use_case.dart'
+import '../../src/notifications/domain/usecases/get_notifications_use_case.dart'
     as _i23;
-import '../../src/notifications/domain/use_cases/get_unreaded_notifications_count_usecase.dart'
+import '../../src/notifications/domain/usecases/get_unreaded_notifications_count_usecase.dart'
     as _i630;
-import '../../src/notifications/domain/use_cases/mark_all_notifications_as_read_use_case.dart'
+import '../../src/notifications/domain/usecases/mark_all_notifications_as_read_use_case.dart'
     as _i366;
-import '../../src/notifications/domain/use_cases/read_notification_usecase.dart'
+import '../../src/notifications/domain/usecases/read_notification_usecase.dart'
     as _i726;
 import '../../src/notifications/presentation/notifications_cubit.dart' as _i545;
 import '../../src/rating/data/datasources/rating_datasource.dart' as _i995;
@@ -198,17 +206,18 @@ import '../../src/statistics/domain/repositories/statistics_repository.dart'
     as _i581;
 import '../../src/statistics/domain/usecases/get_statistics_usecase.dart'
     as _i844;
-import '../../src/statistics/presentation/driver_statistics/driver_statistics_cubit.dart'
+import '../../src/statistics/presentation/_representative_statistics/representative_statistics_cubit.dart'
     as _i38;
-import '../../src/statistics/presentation/provider_statistics/provider_statistics_cubit.dart'
+import '../../src/statistics/presentation/_provider_statistics/provider_statistics_cubit.dart'
     as _i876;
-import '../../src/wallet/data/repository/wallet_repository_imp.dart' as _i514;
-import '../../src/wallet/domain/repository/wallet_repository.dart' as _i46;
-import '../../src/wallet/domain/use_case/charage_wallet_use_case.dart' as _i125;
-import '../../src/wallet/domain/use_case/get_balance_use_case.dart' as _i321;
-import '../../src/wallet/domain/use_case/get_wallet_history_use_case.dart'
+import '../../src/wallet/data/datasources/wallet_datasource.dart' as _iWalletDs;
+import '../../src/wallet/data/repositories/wallet_repository_imp.dart' as _i514;
+import '../../src/wallet/domain/repositories/wallet_repository.dart' as _i46;
+import '../../src/wallet/domain/usecases/charage_wallet_use_case.dart' as _i125;
+import '../../src/wallet/domain/usecases/get_balance_use_case.dart' as _i321;
+import '../../src/wallet/domain/usecases/get_wallet_history_use_case.dart'
     as _i937;
-import '../../src/wallet/domain/use_case/withdraw_balance_use_case.dart'
+import '../../src/wallet/domain/usecases/withdraw_balance_use_case.dart'
     as _i751;
 import '../../src/wallet/presentation/_client_wallet/client_wallet_cubit.dart'
     as _i612;
@@ -277,15 +286,21 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i1069.StatisticsDatasource>(
       () => _i1069.StatisticsDatasourceImpl(gh<_i351.DioHelper>()),
     );
+    gh.factory<_iAuthDs.AuthenticationDatasource>(
+      () => _iAuthDs.AuthenticationDatasourceImpl(gh<_i351.DioHelper>()),
+    );
     gh.factory<_i300.AuthenticationRepository>(
       () => _i469.AuthenticationRepositoryImp(
-        gh<_i351.DioHelper>(),
+        gh<_iAuthDs.AuthenticationDatasource>(),
         gh<_i351.SecureStorageRepository>(),
       ),
     );
+    gh.factory<_iClientMoreDs.ClientMoreDatasource>(
+      () => _iClientMoreDs.ClientMoreDatasourceImpl(gh<_i351.DioHelper>()),
+    );
     gh.factory<_i297.ClientMoreRepository>(
       () => _i754.ClientMoreRepositoryImp(
-        gh<_i351.DioHelper>(),
+        gh<_iClientMoreDs.ClientMoreDatasource>(),
         gh<_i351.SecureStorageRepository>(),
       ),
     );
@@ -338,14 +353,22 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i351.SecureStorageRepository>(),
       ),
     );
+    gh.factory<_iStoreMoreDs.StoreMoreDatasource>(
+      () => _iStoreMoreDs.StoreMoreDatasourceImpl(gh<_i351.DioHelper>()),
+    );
     gh.factory<_i38.StoreMoreRepository>(
       () => _i53.StoreMoreRepositoryImp(
-        gh<_i351.DioHelper>(),
+        gh<_iStoreMoreDs.StoreMoreDatasource>(),
         gh<_i351.SecureStorageRepository>(),
       ),
     );
+    gh.factory<_iRepMoreDs.RepresentativeMoreDatasource>(
+      () => _iRepMoreDs.RepresentativeMoreDatasourceImpl(gh<_i351.DioHelper>()),
+    );
     gh.factory<_i884.RepresentativeMoreRepository>(
-      () => _i645.RepresentativeMoreRepositoryImp(gh<_i351.DioHelper>()),
+      () => _i645.RepresentativeMoreRepositoryImp(
+        gh<_iRepMoreDs.RepresentativeMoreDatasource>(),
+      ),
     );
     gh.factory<_i559.ChatDataSource>(
       () => _i559.ChatDataSourceImp(gh<_i351.DioHelper>()),
@@ -432,8 +455,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i758.MenuCommonDatasource>(
       () => _i758.MenuCommonDatasourceImpl(gh<_i351.DioHelper>()),
     );
+    gh.factory<_iWalletDs.WalletDatasource>(
+      () => _iWalletDs.WalletDatasourceImpl(gh<_i351.DioHelper>()),
+    );
     gh.factory<_i46.WalletRepository>(
-      () => _i514.WalletRepositoryImp(gh<_i351.DioHelper>()),
+      () => _i514.WalletRepositoryImp(gh<_iWalletDs.WalletDatasource>()),
     );
     gh.factory<_i92.CommonRepository>(
       () => _i867.CommonRepositoryImp(gh<_i1065.CommonDatasource>()),
@@ -633,8 +659,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i321.GetBalanceUseCase>(),
       ),
     );
-    gh.factory<_i38.DriverStatisticsCubit>(
-      () => _i38.DriverStatisticsCubit(gh<_i844.GetStatisticsUsecase>()),
+    gh.factory<_i38.RepresentativeStatisticsCubit>(
+      () =>
+          _i38.RepresentativeStatisticsCubit(gh<_i844.GetStatisticsUsecase>()),
     );
     gh.factory<_i876.ProviderStatisticsCubit>(
       () => _i876.ProviderStatisticsCubit(gh<_i844.GetStatisticsUsecase>()),
